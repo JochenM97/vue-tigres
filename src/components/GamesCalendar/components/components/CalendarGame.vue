@@ -158,25 +158,25 @@ const formatTime = (dateTime) => {
 }
 .versus {
   display: block;
-  font-size: 1.2em;
-  height: 24px;
-  line-height: 24px;
+  font-size: 1.3em;
+  height: 20px;
+  line-height: 20px;
   font-family: 'BebasNeueRegular';
-  opacity: 0.2;
+  opacity: 0.3;
 }
 .date {
-  font-size: 1em;
+  font-size: 1.1em;
   font-family: 'BebasNeueRegular';
 }
 .date-hours-border {
   text-decoration: overline;
 }
 .date-hours {
+  font-size: 1.2em;
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.1);
   padding: 0 8px;
   box-sizing: content-box;
-  width: 30px;
 }
 
 @media only screen and (min-width: 600px) {
