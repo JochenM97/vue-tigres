@@ -24,6 +24,20 @@ const returnCompetion = (summary, returnClass = false) => {
   return 'Zaalvoetbal'
 }
 
+// The calendar puts the opponent in the event description, prefixed with a
+// label and a non-breaking space, e.g. "Tegenstander:\u00a0Aspi Emmele".
+// Strip the label so the card shows just the team name.
+const opponentName = (description) => {
+  if (!description) {
+    return ''
+  }
+
+  return description
+    .replace(/^\s*tegenstander\s*:\s*/i, '')
+    .replace(/\u00a0/g, ' ')
+    .trim()
+}
+
 // Belgian notation: "20u" on the hour, "20u05" / "20u30" otherwise.
 const formatTime = (dateTime) => {
   const date = new Date(dateTime)
@@ -52,7 +66,7 @@ const formatTime = (dateTime) => {
         <div class="team-info">
           <span class="team home-team">Los Tigres</span>
           <span class="versus">VS</span>
-          <span class="team away-team">{{ game.description }}</span>
+          <span class="team away-team">{{ opponentName(game.description) }}</span>
         </div>
         <div class="date">
           <span class="date-day">
