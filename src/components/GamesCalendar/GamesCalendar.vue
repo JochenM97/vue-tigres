@@ -3,6 +3,12 @@ import { ref, onMounted } from 'vue'
 
 import CalendarMonth from './components/CalendarMonth.vue'
 
+// Empty by default, so the app calls /api/... on its own origin. In production
+// Firebase Hosting rewrites that to the Cloud Run service, which means no CORS
+// preflight and no hardcoded backend host. Development points it at the local
+// Flask server through .env.development.
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
+
 const gamesItems = ref([])
 const errorMessage = ref(null)
 
@@ -80,10 +86,9 @@ const gamesMapping = (items) => {
 
 const fetchEvents = async () => {
   try {
-    // Fetch from local Flask backend. The URL carries no parameters on purpose:
-    // the backend decides the time window, and a stable URL is what lets the
-    // browser reuse its own cached copy across reloads.
-    const response = await fetch('http://localhost:5000/api/calendar/events')
+    // No query parameters on purpose: the backend decides the time window, and
+    // a stable URL is what lets the browser reuse its cached copy on reload.
+    const response = await fetch(`${API_BASE_URL}/api/calendar/events`)
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
