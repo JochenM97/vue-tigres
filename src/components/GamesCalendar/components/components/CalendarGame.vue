@@ -23,6 +23,34 @@ const returnCompetion = (summary, returnClass = false) => {
 
   return 'Zaalvoetbal'
 }
+
+// The calendar puts the opponent in the event description, prefixed with a
+// label and a non-breaking space, e.g. "Tegenstander:\u00a0Aspi Emmele".
+// Strip the label so the card shows just the team name.
+const opponentName = (description) => {
+  if (!description) {
+    return ''
+  }
+
+  return description
+    .replace(/^\s*tegenstander\s*:\s*/i, '')
+    .replace(/\u00a0/g, ' ')
+    .trim()
+}
+
+// Belgian notation: "20u" on the hour, "20u05" / "20u30" otherwise.
+const formatTime = (dateTime) => {
+  const date = new Date(dateTime)
+
+  if (Number.isNaN(date.getTime())) {
+    return ''
+  }
+
+  const hours = date.getHours()
+  const minutes = date.getMinutes()
+
+  return minutes ? `${hours}u${String(minutes).padStart(2, '0')}` : `${hours}u`
+}
 </script>
 
 <template>
@@ -38,7 +66,7 @@ const returnCompetion = (summary, returnClass = false) => {
         <div class="team-info">
           <span class="team home-team">Los Tigres</span>
           <span class="versus">VS</span>
-          <span class="team away-team">{{ game.description }}</span>
+          <span class="team away-team">{{ opponentName(game.description) }}</span>
         </div>
         <div class="date">
           <span class="date-day">
@@ -54,10 +82,7 @@ const returnCompetion = (summary, returnClass = false) => {
           <div>
             <span>
               <span class="date-hours-border"></span
-              ><span class="date-hours"
-                >{{ new Date(game.start.dateTime).getHours() }}u{{
-                  new Date(game.start.dateTime).getMinutes() || ''
-                }}</span
+              ><span class="date-hours">{{ formatTime(game.start.dateTime) }}</span
               ></span
             >
           </div>
@@ -133,25 +158,25 @@ const returnCompetion = (summary, returnClass = false) => {
 }
 .versus {
   display: block;
-  font-size: 1.2em;
-  height: 24px;
-  line-height: 24px;
+  font-size: 1.3em;
+  height: 20px;
+  line-height: 20px;
   font-family: 'BebasNeueRegular';
-  opacity: 0.2;
+  opacity: 0.3;
 }
 .date {
-  font-size: 1em;
+  font-size: 1.1em;
   font-family: 'BebasNeueRegular';
 }
 .date-hours-border {
   text-decoration: overline;
 }
 .date-hours {
+  font-size: 1.2em;
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.1);
   padding: 0 8px;
   box-sizing: content-box;
-  width: 30px;
 }
 
 @media only screen and (min-width: 600px) {

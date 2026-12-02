@@ -33,7 +33,7 @@
       <div class="credits">
         <div>© 2025 - FC Los Tigres</div>
         <div>
-          Development: <a href="https://jochenmeyvisch.com/" target="_blank">Jochen Meyvisch</a>
+          Development: <a href="https://www.linkedin.com/in/jochen-meyvisch/" target="_blank">Jochen Meyvisch</a>
         </div>
       </div>
     </div>
