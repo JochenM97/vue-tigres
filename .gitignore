@@ -31,7 +31,6 @@ coverage
 *.tsbuildinfo
 
 # Firebase
-.firebase/*
-.firebaserc
-firebase.json
-hosting.
+# .firebaserc and firebase.json are project config, not credentials, and are
+# needed to deploy from a fresh clone - they are committed on purpose.
+.firebase/
